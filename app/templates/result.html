@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result | HealthPredict</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7fc;
+            color: #172b4d;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #1769aa;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 55px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(30, 70, 110, 0.08);
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #1769aa;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #66758a;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .result {
+            font-size: 27px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        .result.negative {
+            color: #16834a;
+        }
+
+        .result.positive {
+            color: #d97706;
+        }
+
+        .probability-section {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .probability-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .progress {
+            height: 12px;
+            background: #e8edf4;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .bar {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .class-zero {
+            background: #1769aa;
+        }
+
+        .class-one {
+            background: #e0a33b;
+        }
+
+        .class-info {
+            background: #f5f8fc;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .class-info h3 {
+            color: #1769aa;
+            margin-bottom: 15px;
+        }
+
+        .class-info p {
+            color: #526277;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #1769aa;
+            color: white;
+        }
+
+        .secondary {
+            background: #eaf4ff;
+            color: #1769aa;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #66758a;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 25px 12px;
+                padding: 25px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">HealthPredict</div>
+        <a href="/">Home</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="icon">📊</div>
+
+        <h1>Prediction Result</h1>
+
+        <p class="description">
+            Your submitted information has been processed
+            by our machine learning model.
+        </p>
+
+        <div class="result {% if 'Negative' in result %}negative{% else %}positive{% endif %}">
+            {{ result }}
+        </div>
+
+        <div class="probability-section">
+
+            <div class="probability-row">
+                <span>Class 0 Probability</span>
+                <span>{{ "%.2f"|format(class0) }}%</span>
+            </div>
+
+            <div class="progress">
+                <div class="bar class-zero"
+                     style="width: {{ class0 }}%;">
+                </div>
+            </div>
+
+            <div class="probability-row">
+                <span>Class 1 Probability</span>
+                <span>{{ "%.2f"|format(class1) }}%</span>
+            </div>
+
+            <div class="progress">
+                <div class="bar class-one"
+                     style="width: {{ class1 }}%;">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="class-info">
+
+            <h3>Understanding Your Results</h3>
+
+            <p>
+                <strong>Class 0:</strong>
+                Represents the non-diabetic category in the dataset.
+            </p>
+
+            <p>
+                <strong>Class 1:</strong>
+                Represents the diabetic category in the dataset.
+            </p>
+
+            <p>
+                The percentages show the model's estimated
+                probabilities for each category.
+            </p>
+
+        </div>
+
+        <div class="buttons">
+            <a href="/diabetes" class="btn primary">
+                Try Again
+            </a>
+
+            <a href="/" class="btn secondary">
+                Back to Home
+            </a>
+        </div>
+
+        <p class="disclaimer">
+            Educational demonstration only. This prediction
+            is not a medical diagnosis. Please consult a
+            qualified healthcare professional for medical advice.
+        </p>
+
+    </div>
+
+</body>
+</html>

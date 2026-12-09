@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction | HealthPredict</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7fc;
+            color: #172b4d;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #1769aa;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(30, 70, 110, 0.08);
+        }
+
+        h1 {
+            color: #1769aa;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #66758a;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd6e2;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #1769aa;
+            box-shadow: 0 0 4px rgba(23, 105, 170, 0.2);
+        }
+
+        .predict-btn {
+            margin-top: 28px;
+            width: 100%;
+            padding: 14px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .predict-btn:hover {
+            background: #10558c;
+        }
+
+        .note {
+            margin-top: 20px;
+            color: #66758a;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px 12px;
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">HealthPredict</div>
+        <a href="/">Back to Home</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>Diabetes Prediction</h1>
+
+        <p class="intro">
+            Enter the following health-related details
+            to generate an educational machine learning prediction.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Pregnancies</label>
+                    <input type="number" name="Pregnancies" min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Glucose</label>
+                    <input type="number" name="Glucose" min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Blood Pressure</label>
+                    <input type="number" name="BloodPressure" min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Skin Thickness</label>
+                    <input type="number" name="SkinThickness" min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Insulin</label>
+                    <input type="number" name="Insulin" min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>BMI</label>
+                    <input type="number" name="BMI" min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Diabetes Pedigree Function</label>
+                    <input type="number" name="DiabetesPedigreeFunction" min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="Age" min="1" step="any" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="predict-btn">
+                Generate Prediction
+            </button>
+
+        </form>
+
+        <p class="note">
+            Disclaimer: This application is developed for educational
+            purposes only and is not intended for medical diagnosis.
+        </p>
+
+    </div>
+
+</body>
+</html>

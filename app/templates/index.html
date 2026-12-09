@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Disease Prediction System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8fc;
+            color: #172b4d;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1769aa;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #1769aa;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: #eaf4ff;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #52647a;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1769aa;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #10558c;
+        }
+
+        .hero-icon {
+            font-size: 110px;
+            color: #1769aa;
+        }
+
+        .features {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .features-intro {
+            color: #66758a;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(30, 70, 110, 0.07);
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+            color: #1769aa;
+        }
+
+        .card p {
+            color: #66758a;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            color: #66758a;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 55px 7%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-icon {
+                font-size: 75px;
+            }
+
+            nav {
+                padding: 18px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">HealthPredict</div>
+        <a href="/" class="nav-link">Home</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Smart Healthcare Starts with Better Insights</h1>
+
+            <p>
+                Explore our machine learning-based health prediction
+                system. Enter health-related information and view
+                educational prediction results.
+            </p>
+
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+
+    <a href="/diabetes" class="btn">
+        Diabetes Prediction
+    </a>
+
+    <a href="/heart-disease" class="btn">
+        Heart Disease Prediction
+    </a>
+
+</div>
+        </div>
+
+        <div class="hero-icon">✚</div>
+    </section>
+
+    <section class="features">
+        <h2>Our Platform</h2>
+
+        <p class="features-intro">
+            Technology-driven tools for educational health insights.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div style="font-size: 35px;">🧠</div>
+                <h3>Machine Learning</h3>
+                <p>
+                    Uses a trained machine learning model
+                    to generate predictions.
+                </p>
+            </div>
+
+            <div class="card">
+                <div style="font-size: 35px;">📊</div>
+                <h3>Data Analysis</h3>
+                <p>
+                    Processes health-related input data
+                    using saved preprocessing components.
+                </p>
+            </div>
+
+            <div class="card">
+                <div style="font-size: 35px;">💻</div>
+                <h3>Easy to Use</h3>
+                <p>
+                    A simple web interface for entering
+                    information and viewing results.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        Educational Project | Multiple Disease Prediction System
+        <br><br>
+        This application is not intended for medical diagnosis.
+    </footer>
+
+</body>
+</html>

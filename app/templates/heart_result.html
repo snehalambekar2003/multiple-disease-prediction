@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction Result</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            padding: 30px 15px;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #1769aa;
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .subtitle {
+            color: #687789;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .result {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #279b72;
+        }
+
+        .result.positive {
+            color: #d97706;
+        }
+
+        .probability {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        .probability-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 13px;
+            background: #e8edf2;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .no-disease {
+            background: #279b72;
+        }
+
+        .disease {
+            background: #df6464;
+        }
+
+        .explanation {
+            background: #f3f7fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            margin-top: 30px;
+            line-height: 1.7;
+        }
+
+        .explanation h3 {
+            color: #1769aa;
+            margin-top: 0;
+        }
+
+        .explanation p {
+            color: #586779;
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .primary {
+            background: #1769aa;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #105487;
+        }
+
+        .secondary {
+            background: #eaf2fb;
+            color: #1769aa;
+        }
+
+        .secondary:hover {
+            background: #dceaf8;
+        }
+
+        .note {
+            color: #687789;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">📊</div>
+
+    <h1>Prediction Result</h1>
+
+    <p class="subtitle">
+        Your submitted information has been processed by our machine learning model.
+    </p>
+
+    <div class="result {% if result == 'Heart Disease Detected' %}positive{% endif %}">
+        {{ result }}
+    </div>
+
+    <div class="probability">
+
+        <div class="probability-label">
+            <span>Class 0 Probability</span>
+            <span>{{ "%.2f"|format(class0) }}%</span>
+        </div>
+
+        <div class="progress">
+            <div class="bar no-disease"
+                 style="width: {{ class0 }}%;">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="probability">
+
+        <div class="probability-label">
+            <span>Class 1 Probability</span>
+            <span>{{ "%.2f"|format(class1) }}%</span>
+        </div>
+
+        <div class="progress">
+            <div class="bar disease"
+                 style="width: {{ class1 }}%;">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="explanation">
+
+        <h3>Understanding Your Results</h3>
+
+        <p>
+            <strong>Class 0:</strong>
+            Represents the no heart disease category in the dataset.
+        </p>
+
+        <p>
+            <strong>Class 1:</strong>
+            Represents the heart disease category in the dataset.
+        </p>
+
+        <p>
+            The percentages show the model's estimated probabilities for each category.
+        </p>
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="/heart-disease" class="btn primary">
+            Try Again
+        </a>
+
+        <a href="/" class="btn secondary">
+            Back to Home
+        </a>
+
+    </div>
+
+    <p class="note">
+        Educational demonstration only. This prediction is not a medical diagnosis.
+        Please consult a qualified healthcare professional for medical advice.
+    </p>
+
+</div>
+
+</body>
+</html>
