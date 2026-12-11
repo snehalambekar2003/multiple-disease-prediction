@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidney Disease Prediction</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            padding: 30px 15px;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #174a7e;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #174a7e;
+            margin: 28px 0 18px;
+            font-size: 20px;
+            grid-column: 1 / -1;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #687789;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2878bd;
+            box-shadow: 0 0 0 2px rgba(40,120,189,0.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 14px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover { background: #105487; }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .note {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #7a8795;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .container { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Kidney Disease Prediction</h1>
+
+    <p class="subtitle">
+        Enter the available patient health details to get an educational prediction.
+        Unknown values may be left blank.
+    </p>
+
+    <form action="/predict-kidney-disease" method="POST">
+        <div class="form-grid">
+
+            <h2>Numerical Features</h2>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" step="any" name="age">
+            </div>
+
+            <div class="form-group">
+                <label>Blood Pressure (bp)</label>
+                <input type="number" step="any" name="bp">
+            </div>
+
+            <div class="form-group">
+                <label>Specific Gravity (sg)</label>
+                <input type="number" step="any" name="sg">
+            </div>
+
+            <div class="form-group">
+                <label>Albumin (al)</label>
+                <input type="number" step="any" name="al">
+            </div>
+
+            <div class="form-group">
+                <label>Sugar (su)</label>
+                <input type="number" step="any" name="su">
+            </div>
+
+            <div class="form-group">
+                <label>Blood Glucose Random (bgr)</label>
+                <input type="number" step="any" name="bgr">
+            </div>
+
+            <div class="form-group">
+                <label>Blood Urea (bu)</label>
+                <input type="number" step="any" name="bu">
+            </div>
+
+            <div class="form-group">
+                <label>Serum Creatinine (sc)</label>
+                <input type="number" step="any" name="sc">
+            </div>
+
+            <div class="form-group">
+                <label>Sodium (sod)</label>
+                <input type="number" step="any" name="sod">
+            </div>
+
+            <div class="form-group">
+                <label>Potassium (pot)</label>
+                <input type="number" step="any" name="pot">
+            </div>
+
+            <div class="form-group">
+                <label>Hemoglobin (hemo)</label>
+                <input type="number" step="any" name="hemo">
+            </div>
+
+            <div class="form-group">
+                <label>Packed Cell Volume (pcv)</label>
+                <input type="number" step="any" name="pcv">
+            </div>
+
+            <div class="form-group">
+                <label>White Blood Cell Count (wc)</label>
+                <input type="number" step="any" name="wc">
+            </div>
+
+            <div class="form-group">
+                <label>Red Blood Cell Count (rc)</label>
+                <input type="number" step="any" name="rc">
+            </div>
+
+            <h2>Categorical Features</h2>
+
+            <div class="form-group">
+                <label>Red Blood Cells (rbc)</label>
+                <select name="rbc">
+                    <option value="">Select</option>
+                    <option value="normal">Normal</option>
+                    <option value="abnormal">Abnormal</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Pus Cell (pc)</label>
+                <select name="pc">
+                    <option value="">Select</option>
+                    <option value="normal">Normal</option>
+                    <option value="abnormal">Abnormal</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Pus Cell Clumps (pcc)</label>
+                <select name="pcc">
+                    <option value="">Select</option>
+                    <option value="notpresent">Not Present</option>
+                    <option value="present">Present</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Bacteria (ba)</label>
+                <select name="ba">
+                    <option value="">Select</option>
+                    <option value="notpresent">Not Present</option>
+                    <option value="present">Present</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Hypertension (htn)</label>
+                <select name="htn">
+                    <option value="">Select</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Diabetes Mellitus (dm)</label>
+                <select name="dm">
+                    <option value="">Select</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Coronary Artery Disease (cad)</label>
+                <select name="cad">
+                    <option value="">Select</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Appetite (appet)</label>
+                <select name="appet">
+                    <option value="">Select</option>
+                    <option value="good">Good</option>
+                    <option value="poor">Poor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Pedal Edema (pe)</label>
+                <select name="pe">
+                    <option value="">Select</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Anemia (ane)</label>
+                <select name="ane">
+                    <option value="">Select</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Predict Kidney Disease
+        </button>
+    </form>
+
+    <a href="/" class="back-link">← Back to Home</a>
+
+    <p class="note">
+        For educational purposes only. This is not a medical diagnosis.
+    </p>
+
+</div>
+</body>
+</html>

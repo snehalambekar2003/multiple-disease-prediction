@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkinson's Disease Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            padding: 30px 15px;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #174a7e;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #687789;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2878bd;
+            box-shadow: 0 0 0 2px rgba(40,120,189,0.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 14px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #105487;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #7a8795;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Parkinson's Disease Prediction</h1>
+
+    <p class="subtitle">
+        Enter the required voice measurement details to get a prediction.
+    </p>
+
+    <form action="/predict-parkinsons" method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>MDVP:Fo(Hz)</label>
+                <input type="number" step="any" name="MDVP:Fo(Hz)" required>
+            </div>
+
+            <div class="form-group">
+                <label>MDVP:Fhi(Hz)</label>
+                <input type="number" step="any" name="MDVP:Fhi(Hz)" required>
+            </div>
+
+            <div class="form-group">
+                <label>MDVP:Flo(Hz)</label>
+                <input type="number" step="any" name="MDVP:Flo(Hz)" required>
+            </div>
+
+            <div class="form-group">
+                <label>MDVP:Jitter(%)</label>
+                <input type="number" step="any" name="MDVP:Jitter(%)" required>
+            </div>
+
+            <div class="form-group">
+                <label>MDVP:Jitter(Abs)</label>
+                <input type="number" step="any" name="MDVP:Jitter(Abs)" required>
+            </div>
+
+            <div class="form-group">
+                <label>MDVP:RAP</label>
+                <input type="number" step="any" name="MDVP:RAP" required>
+            </div>
+
+            <div class="form-group">
+                <label>MDVP:PPQ</label>
+                <input type="number" step="any" name="MDVP:PPQ" required>
+            </div>
+
+            <div class="form-group">
+                <label>Jitter:DDP</label>
+                <input type="number" step="any" name="Jitter:DDP" required>
+            </div>
+
+            <div class="form-group">
+                <label>MDVP:Shimmer</label>
+                <input type="number" step="any" name="MDVP:Shimmer" required>
+            </div>
+
+            <div class="form-group">
+                <label>MDVP:Shimmer(dB)</label>
+                <input type="number" step="any" name="MDVP:Shimmer(dB)" required>
+            </div>
+
+            <div class="form-group">
+                <label>Shimmer:APQ3</label>
+                <input type="number" step="any" name="Shimmer:APQ3" required>
+            </div>
+
+            <div class="form-group">
+                <label>Shimmer:APQ5</label>
+                <input type="number" step="any" name="Shimmer:APQ5" required>
+            </div>
+
+            <div class="form-group">
+                <label>MDVP:APQ</label>
+                <input type="number" step="any" name="MDVP:APQ" required>
+            </div>
+
+            <div class="form-group">
+                <label>Shimmer:DDA</label>
+                <input type="number" step="any" name="Shimmer:DDA" required>
+            </div>
+
+            <div class="form-group">
+                <label>NHR</label>
+                <input type="number" step="any" name="NHR" required>
+            </div>
+
+            <div class="form-group">
+                <label>HNR</label>
+                <input type="number" step="any" name="HNR" required>
+            </div>
+
+            <div class="form-group">
+                <label>RPDE</label>
+                <input type="number" step="any" name="RPDE" required>
+            </div>
+
+            <div class="form-group">
+                <label>DFA</label>
+                <input type="number" step="any" name="DFA" required>
+            </div>
+
+            <div class="form-group">
+                <label>spread1</label>
+                <input type="number" step="any" name="spread1" required>
+            </div>
+
+            <div class="form-group">
+                <label>spread2</label>
+                <input type="number" step="any" name="spread2" required>
+            </div>
+
+            <div class="form-group">
+                <label>D2</label>
+                <input type="number" step="any" name="D2" required>
+            </div>
+
+            <div class="form-group">
+                <label>PPE</label>
+                <input type="number" step="any" name="PPE" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Predict Parkinson's Disease
+        </button>
+
+    </form>
+
+    <a href="/" class="back-link">← Back to Home</a>
+
+    <p class="note">
+        For educational purposes only. This is not a medical diagnosis.
+    </p>
+
+</div>
+
+</body>
+</html>

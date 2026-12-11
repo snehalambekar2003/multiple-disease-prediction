@@ -1,187 +1,164 @@
-# Multiple Disease Prediction System
+# HealthPredict—Multiple Disease Prediction System
 
-A machine-learning web application that brings multiple
-disease-prediction modules together in one Flask interface. The project
-currently includes **Diabetes Prediction** and **Heart Disease
-Prediction** modules. It is an educational portfolio project.
+HealthPredict is a machine learning-based web application designed to predict the likelihood of five diseases using patient-provided input features. The project combines data preprocessing, machine learning models, and a Flask web application to demonstrate how predictive analytics can support healthcare-related insights.
 
-> **Disclaimer:** This project is for educational and demonstration
-> purposes only. It is not a medical device, does not provide a
-> diagnosis, and must not be used to make medical decisions.
+> **Disclaimer:** This project is developed for educational and demonstration purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment.
 
-## Project Status
+## Diseases Covered
 
-  Component                                Status
-  ---------------------------------------- ------------------------
-  Diabetes prediction model                Completed
-  Heart disease prediction model           Completed
-  Flask integration for both modules       Implemented and tested
-  Browser-based forms and result pages     Implemented and tested
-  SQL / MySQL database                     Not implemented
-  Standalone Flask launch using `app.py`   Planned
-  Public deployment                        Planned
-  Additional disease modules               Planned
+- Diabetes
+- Heart Disease
+- Parkinson's Disease
+- Breast Cancer
+- Chronic Kidney Disease
 
 ## Features
 
--   Common homepage linking to the available prediction modules.
--   Separate input forms for each implemented module.
--   Machine-learning predictions from submitted health parameters.
--   Class probability outputs on result pages.
--   Flask backend with HTML and CSS templates.
+- Five individual disease prediction modules.
+- Machine learning models trained using disease-specific datasets.
+- Data preprocessing and feature scaling.
+- Flask-based web interface.
+- Prediction results displayed through web forms.
+- SQLite database integration to store prediction history.
+- Modular project structure for adding more disease prediction modules.
 
-## Technologies
+## Technologies Used
 
--   Python 3.11
--   Pandas and NumPy
--   Scikit-learn
--   Joblib
--   Flask
--   HTML and CSS
--   Conda and Jupyter Notebook
+| Category                | Technologies        |
+| ----------------------- | ------------------- |
+| Programming Language    | Python              |
+| Data Analysis           | Pandas, NumPy       |
+| Data Visualization      | Matplotlib, Seaborn |
+| Machine Learning        | Scikit-learn        |
+| Web Framework           | Flask               |
+| Database                | SQLite              |
+| Development Environment | Jupyter Notebook    |
+| Version Control         | Git and GitHub      |
 
 ## Project Structure
 
-``` text
+```text
 Multiple_Disease_Prediction/
+│
 ├── data/
 │   ├── diabetes.csv
-│   └── heart_disease/
-│       └── processed.cleveland.data
+│   ├── heart_disease/
+│   │   └── processed.cleveland.data
+│   ├── parkinsons.csv
+│   ├── breast_cancer/
+│   │   └── (Scikit-learn dataset; loaded through Python)
+│   └── kidney_disease.csv
+│
 ├── notebooks/
 │   ├── 01_diabetes_prediction.ipynb
-│   └── 02_heart_disease_prediction.ipynb
+│   ├── 02_heart_disease_prediction.ipynb
+│   ├── 03_parkinsons_prediction.ipynb
+│   ├── 04_breast_cancer_prediction.ipynb
+│   └── 05_kidney_disease_prediction.ipynb
+│
 ├── src/
+│
 ├── models/
 │   ├── diabetes_model.pkl
-│   ├── imputer.pkl
-│   ├── scaler.pkl
-│   └── heart_disease_model.pkl
-└── app/
-    ├── flask_app.ipynb
-    └── templates/
-        ├── index.html
-        ├── diabetes.html
-        ├── result.html
-        ├── heart_disease.html
-        └── heart_result.html
+│   ├── heart_disease_model.pkl
+│   ├── parkinsons_model.pkl
+│   ├── breast_cancer_model.pkl
+│   └── kidney_disease_model.pkl
+│
+├── app/
+│   ├── flask_app.ipynb
+│   └── templates/
+│
+├── README.md
+└── .gitignore
 ```
 
-The Flask application is currently run from `app/flask_app.ipynb`. A
-standalone `app.py` entry point has not yet been created.
+*Note: The structure above describes the main project components. Some folders may contain additional files.*
 
-## Implemented Modules
+## Machine Learning Models
 
-### 1. Diabetes Prediction
+The project explores and compares multiple machine learning algorithms, including:
 
--   **Dataset:** Pima Indians Diabetes dataset.
--   **Dataset size:** 768 records, 8 input features, and 1 binary
-    target.
--   **Final model:** Balanced Logistic Regression.
--   **Test accuracy:** 73.38%.
--   **Class 1 precision:** 60%.
--   **Class 1 recall:** 70%.
--   **Class 1 F1-score:** 65%.
--   **Saved artifacts:** `diabetes_model.pkl`, `imputer.pkl`, and
-    `scaler.pkl`.
+- Logistic Regression
+- K-Nearest Neighbors (KNN)
+- Support Vector Machine (SVM)
+- Decision Tree
+- Random Forest
 
-Development included data cleaning, exploratory data analysis,
-preprocessing, model comparison, cross-validation, and final evaluation.
+Model selection and evaluation are performed separately for each disease module.
 
-### 2. Heart Disease Prediction
+### Model Evaluation
 
--   **Dataset:** UCI Heart Disease -- Cleveland
-    (`processed.cleveland.data`).
--   **Dataset size:** 303 records and 13 input features.
--   **Target:** Original target values converted to binary classes: 0
-    remains Class 0; values greater than 0 become Class 1.
--   **Final model:** Improved, tuned K-Nearest Neighbors (KNN) pipeline.
--   **Test accuracy:** 90.16%.
--   **Class 1 precision:** 87%.
--   **Class 1 recall:** 93%.
--   **Class 1 F1-score:** 90%.
--   **Mean cross-validation accuracy:** 82.63%.
--   **Saved model:** `heart_disease_model.pkl`.
+The models are evaluated using classification metrics such as:
 
-The saved pipeline includes preprocessing and the KNN estimator. The
-Flask route passes the 13 original input features to the pipeline for
-transformation and prediction.
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- Confusion Matrix
 
-**Evaluation note:** The heart disease test set contains 61 records. Its
-test performance should be interpreted cautiously and does not establish
-clinical validity or guarantee performance on other populations.
+Performance varies by dataset and test split. Results should not be interpreted as evidence of clinical accuracy or real-world medical effectiveness.
 
-## Model Development Workflow
+## Database Integration
 
-1.  Load and inspect the dataset.
-2.  Check missing values, duplicates, and data quality.
-3.  Explore feature distributions and target classes.
-4.  Prepare input features and target labels.
-5.  Split data into training and testing sets.
-6.  Build preprocessing and machine-learning pipelines.
-7.  Train and compare classification algorithms.
-8.  Apply cross-validation and hyperparameter tuning.
-9.  Evaluate the selected model on the held-out test set.
-10. Save the trained model or pipeline using Joblib.
-11. Load the saved artifact into Flask.
-12. Test the form-to-result workflow in a browser.
+HealthPredict uses SQLite to maintain a prediction history.
 
-## Environment Setup
+The `prediction_history` table stores:
 
-The project uses a Conda environment named `disease_prediction` with
-Python 3.11.
+- Prediction ID
+- Disease name
+- Prediction result
+- Prediction date and time
 
-``` bash
+The database records prediction outcomes without storing the submitted patient feature values.
+
+## How to Run the Project
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd Multiple_Disease_Prediction
+```
+
+### 2. Create and activate a Conda environment
+
+```bash
 conda create -n disease_prediction python=3.11
 conda activate disease_prediction
-pip install pandas numpy matplotlib seaborn scikit-learn flask joblib jupyter
 ```
 
-If needed, register the environment as a Jupyter kernel:
+### 3. Install required packages
 
-``` bash
-python -m ipykernel install --user --name disease_prediction --display-name "Python (disease_prediction)"
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn flask joblib
 ```
 
-## Run the Current Web Application
+### 4. Open the project
 
-The application currently starts from the Jupyter Notebook:
+Open the project in Jupyter Notebook.
 
-1.  Open `app/flask_app.ipynb`.
-2.  Select the `disease_prediction` kernel.
-3.  Run the cells in order, including model loading, route definitions,
-    and the Flask startup cell.
-4.  When the Flask development server starts, open this address in
-    Chrome or Microsoft Edge:
+### 5. Start the Flask application
 
-``` text
-http://127.0.0.1:5000/
-```
+Open `app/flask_app.ipynb` and run its cells in the required order to load the models and start the Flask development server.
 
-Keep the notebook kernel and Flask server running while using the local
-website. This is a local address, not a public website URL.
+### 6. Open the application
 
-## Future Enhancements
+Visit the local URL displayed by Flask in your browser.
 
--   Add more disease-prediction modules using suitable datasets.
--   Integrate MySQL to store application records and prediction history,
-    with appropriate privacy and security controls.
--   Move the Flask application into a standalone `app.py` file.
--   Improve input validation and error handling.
--   Test the application independently of Jupyter.
--   Deploy the application to a hosting platform for access through a
-    public URL.
+## Future Improvements
 
-## Responsible Use
+- Add more disease prediction modules.
+- Develop a prediction history dashboard.
+- Improve the user interface and user experience.
+- Add stronger validation and testing.
+- Evaluate models on independent external datasets.
 
-The models were developed using specific datasets and project-level
-evaluation splits. Their outputs are machine-learning predictions, not
-clinical assessments. Dataset size, data quality, population
-differences, and model limitations can affect performance. Real-world
-medical use would require external validation, calibration, bias
-assessment, clinical review, and appropriate regulatory consideration.
+## Author
 
-## Project Note
+**Snehal Ambekar**
 
-This README describes work completed so far. Features marked as planned
-or not implemented should not be considered completed functionality.
+---
+
+If you find this project useful, feel free to explore the repository and share your feedback.
